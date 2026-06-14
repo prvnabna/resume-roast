@@ -344,7 +344,7 @@ export function isValidAchievementLine(line) {
     if (hasDateRange && trimmed.length < 90)
         return false;
     // Location pattern (e.g. San Francisco, CA)
-    if (/\b[A-Za-z\s]+,\s*[A-Z]{2}\b/.test(trimmed) && trimmed.length < 60)
+    if (/\b[A-Za-z\s\-\.]+,\s*(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b/i.test(trimmed) && trimmed.length < 60)
         return false;
     // Metadata/Section header patterns
     if (/^(page\s+\d+|resume|curriculum|cv|contact|email|phone|address|education|skills|projects|experience|work|employment)$/i.test(trimmed))
@@ -364,7 +364,7 @@ function isPersonalInfoLine(line) {
     if (/(?:\+?\d[\d\s().-]{7,}\d)/.test(line) && line.replace(/[^0-9]/g, "").length >= 7)
         return true;
     // URLs and social links
-    if (/(?:https?:\/\/|www\.|linkedin\.com|github\.com|behance\.net|portfolio|gitlab\.com|bitbucket)/i.test(line))
+    if (/(?:https?:\/\/|www\.|linkedin\.com|github\.com|behance\.net|gitlab\.com|bitbucket)/i.test(line))
         return true;
     // Very short lines are usually names/headers, not content worth rewriting
     if (line.length < 30)
