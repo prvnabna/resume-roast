@@ -1,3 +1,5 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import cors from "cors";
 import express from "express";
 import multer from "multer";
@@ -104,6 +106,16 @@ app.post(
     }
   }
 );
+
+// ── Serve the React frontend in production ──
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(express.static(path.join(__dirname, "../dist")));
+
+app.get("*", (_req, res) => {
+  res.sendFile(path.join(__dirname, "../dist/index.html"));
+});
 
 app.listen(port, () => {
   console.log(`CVPilot API listening on http://localhost:${port}`);
